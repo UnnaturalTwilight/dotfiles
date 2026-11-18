@@ -91,11 +91,7 @@ Singleton {
             show: true,
             impl: {
                 type: "elephant",
-                autocompleteFn: (provider, entry, query, context) => {
-                    if (context.ctrl) { return entry.subtext; }
-                    if (context.shift) { return entry.text; }
-                    return entry.hints?.state[0] === "current" ? entry.text : entry.subtext;
-                },
+                autocompleteFn: Elephant.autocomplete,
             },
             actions: {
                 buttons: [

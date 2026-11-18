@@ -200,6 +200,7 @@ PanelWindow {
                             });
                             break;
                         case Qt.Key_Tab:
+                        case Qt.Key_Backtab:
                             LauncherState.autocomplete(resultsView.currentIndex, {
                                 type: 'keyboard',
                                 key: 'tab',

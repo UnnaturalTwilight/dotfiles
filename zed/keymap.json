@@ -29,11 +29,15 @@
     "bindings": {
       "ctrl-shift-enter": "pane::SplitRight",
       "ctrl-shift-q": ["pane::CloseActiveItem", { "close_pinned": false }],
+      "ctrl-s": ["terminal::SendKeystroke", "ctrl-s"],
+      // Hacky, remove if zed ever implemnts the kitty keyboard protocol
+      "ctrl-shift-z": ["terminal::SendText", "\u001b[122;6u"]
     },
     "unbind": {
       "ctrl-shift-5": "pane::SplitRight",
       "ctrl-shift-space": "terminal::ToggleViMode",
       "ctrl-shift-c": "collab_panel::ToggleFocus",
+      "ctrl-backspace": ["terminal::SendKeystroke", "ctrl-w"]
     },
   },
   {

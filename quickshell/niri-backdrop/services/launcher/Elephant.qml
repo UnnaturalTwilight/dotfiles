@@ -366,7 +366,7 @@ Singleton {
             case "calc": {
                 entry.icon = "";
                 entry.actions.default = "copy";
-                entry.actions.ctrl = "save";
+                if (item.actions.includes("save")) { entry.actions.ctrl = "save"; }
                 entry.hints.monospace = true;
 
                 // Add actions as buttons
@@ -449,5 +449,14 @@ Singleton {
 
         // REVIEW: should these objects have a parent set?
         return Providers.entryComp.createObject(null, entry);
+    }
+
+    function autocomplete(provider, entry, query, context) {
+        if (provider === "calc") {
+            if (entry.hints?.state[0] === "current") { return entry.text; }
+            if (query === "" && !context.shift) { return entry.subtext; }
+            const completion = context.ctrl ? entry.subtext : entry.text;
+            return query + "(" + completion + ")"
+        }
     }
 }
