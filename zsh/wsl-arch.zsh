@@ -21,10 +21,14 @@ if [[ ! -e /proc/sys/fs/binfmt_misc/WSLInterop ]] {
   print "\e[91mWSL interop is not working! Windows programs will not work\e[0m"
 }
 
-if [[ -n "$WT_SESSION" ]]; then
+if [[ "$TERM_PROGRAM" == "vscode" ]]; then
+  source "$(code --locate-shell-integration-path zsh)"
+elif [[ -n "$WT_SESSION" && "$TERM" == "xterm-256color" ]]; then
   # Windows Terminal
 
-  #TODO: Windows Terminal now supports kitty keyboard protocol
+  # TODO: Windows Terminal now supports kitty keyboard protocol
+  # ~~~~~ WT's current impl dose not work in this case (2026-12-02)
+
   # Alt-Shift-C
   bindkey '^[C' copy-buffer-to-clipboard
   bindkey -M shift-select '^[C' shift-select::copy-region
@@ -37,41 +41,53 @@ if [[ -n "$WT_SESSION" ]]; then
   DEJA_HIGHLIGHT_STYLE="fg=244"
 
   # Shell integration is based on:
-  # https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration#bash
+  # https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration#zsh
   # https://sw.kovidgoyal.net/kitty/shell-integration/
+  
+  # CWD
+  function _wti_keep_current_path() { printf "\e]9;9;%s\e\\" "$(wslpath -w "$PWD")" }
+  chpwd_functions+=(_wti_keep_current_path)
 
-  function _wti_precmd() {
+  function _wti_mark_prompt_start() {
+    if ! builtin zle; then
+      printf "\e]133;A\e\\"
+    fi
+  }
+
+  function _wti_mark_command_start() {
+    # Only emit mark if at the start of a command line
+    if [[ $CONTEXT == "start" ]]; then
+      printf "\e]133;B\e\\"
+    fi
+  }
+
+  function _wti_mark_command_executed() { printf "\e]133;C\e\\" }
+
+  function _wti_mark_command_finished() {
     # Exit code of last command, do not print when invoked from zle
     if ! builtin zle; then
       if [[ -n "$STARSHIP_CMD_STATUS" ]] {
-        builtin print -n "\e]133;D;${STARSHIP_CMD_STATUS}\e\\"
+        printf "\e]133;D;%s\e\\" ${STARSHIP_CMD_STATUS}
       } else {
-        builtin print -n "\e]133;D\e\\"
+        printf "\e]133;D\e\\"
       }
     fi
+  }
 
-    # Current working directory
-    builtin local current_dir=$(wslpath -w "$PWD")
-    builtin print -n "\e]9;9;$current_dir\e\\"
-
+  function _wti_precmd() {
     if [[ -o prompt_percent ]]; then
       builtin typeset -g precmd_functions
       if [[ ${precmd_functions[-1]} == _wti_precmd ]] {
         builtin local mark1=$'%{\e]133;A\e\\%}'
-        builtin local end1=$'%{\e]133;B\e\\%}'
         # This is safe to do when _wti_precmd is the last precmd function
-        [[ $PS1 == *$mark1* ]] || PS1=${mark1}${PS1} # ${end1}
-        # Windows Terminal doesn't support marking PS2 so long commands are prone to corruption
-        # [[ $PS2 == *$mark2* ]] || PS2=${mark2}${PS2}
+        [[ $PS1 == *$mark1* ]] || PS1=${mark1}${PS1}
       } else {
         # Try to become the last precmd function
         precmd_functions=(${precmd_functions:#_wti_precmd} _wti_precmd)
-        if ! builtin zle; then
-          builtin print -n "\e]133;A\e\\"
-        fi
+        _wti_mark_prompt_start
       }
-    elif ! builtin zle; then
-      builtin print -n "\e]133;A\e\\"
+    else
+      _wti_mark_prompt_start
     fi
 
     # Update terminal title
@@ -80,17 +96,17 @@ if [[ -n "$WT_SESSION" ]]; then
 
   function _wti_prexec() {
     # Start of command execution
-    builtin print -n "\e]133;C\e\\"
+    _wti_mark_command_executed
 
     # Update terminal title
     builtin print -n "\e]2;"${(V)1}"\e\\"
   }
 
-  precmd_functions+=(_wti_precmd)
-  preexec_functions+=(_wti_prexec)
+  # Starting to read new line of input
+  zle -N zle-line-init _wti_mark_command_start
 
-elif [[ "$TERM_PROGRAM" == "vscode" ]]; then
-  source "$(code --locate-shell-integration-path zsh)"
+  precmd_functions+=(_wti_mark_command_finished _wti_precmd)
+  preexec_functions+=(_wti_prexec)
 fi
 
 # Copy to clipboard
