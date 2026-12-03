@@ -18,7 +18,7 @@ if [[ "$TERM" == "xterm-kitty" ]] {
 
 # Local aliases
 alias mnt-win='sudo ntfs-3g -o windows_names,special_files=wsl /dev/nvme0n1p3 /mnt/c'
-alias reboot-win='systemctl reboot --boot-loader-entry=auto-windows'
+alias reboot-win='systemctl reboot --boot-loader-entry=windows.conf'
 
 alias mini-fetch='hyfetch --distro arch_small --args="-c $XDG_CONFIG_HOME/fastfetch/mini.jsonc"'
 

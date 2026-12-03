@@ -14,6 +14,7 @@ Singleton {
         switch (name) {
             case "JBL TUNE770NC":
             case "HESH 540 ANC":
+            case "WH-1000XM4C":
                 return "devices/headphones";
             case "Hearing Aids":
             case "Sesh ANC Active":

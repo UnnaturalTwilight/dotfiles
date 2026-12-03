@@ -17,8 +17,6 @@ environment {
 
 spawn-sh-at-startup "kitty -o initial_window_width=1305 --hold fastfetch -c $HOME/.config/fastfetch/moon.jsonc"
 
-spawn-at-startup "bluetoothctl" "connect" "8C:0D:D9:BE:C1:74"
-
 // clipboard history
 // spawn-sh-at-startup "wl-paste --type=text --watch cliphist store"
 // spawn-sh-at-startup "wl-paste --type=image --watch cliphist store"
@@ -76,6 +74,8 @@ input {
             // If this section is empty, niri will fetch xkb settings
             // from org.freedesktop.locale1. You can control these using
             // localectl set-x11-keymap.
+
+            //options "compose:caps,shift:both_capslock,keypad:oss,numpad:shift3"
         }
 
         // Enable numlock on startup, omitting this setting disables it.

@@ -104,13 +104,10 @@ Singleton {
     function back() {
         // FIXME: Real implementation
         if (activeProviderId === "providerlist") {
-            state.activeProviderId = "global";
-            state.baseProviderId = "global";
+            openProvider("global");
         } else {
-            state.activeProviderId = "providerlist";
-            state.baseProviderId = "providerlist";
+            openProvider("providerlist");
         }
-        search("");
     }
 
     function refreshResults() {

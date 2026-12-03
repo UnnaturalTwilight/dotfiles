@@ -173,7 +173,7 @@ Singleton {
             icon: "cs-windows",
             svg: "symbols/dashboard",
             prefix: "!",
-            keywords: [],
+            keywords: ["workspaces"],
             show: true,
             impl: {
                 type: "js",
@@ -188,6 +188,7 @@ Singleton {
             name: "Power management",
             icon: "cs-power",
             svg: "power/performance-mode",
+            // TODO: preserve keyword as prompt when selecting the provider
             keywords: ["shutdown", "reboot", "logout", "sleep", "lock", "hibernate", "suspend"],
             show: true,
             impl: {
@@ -241,7 +242,7 @@ Singleton {
             show: false,
             impl: {
                 type: "js",
-                queryFn: (p, q) => { // TODO: full provider impl
+                queryFn: (p, q) => { // TODO: full provider impl, at minimum converting u32 to char and copying to clipboard
                     return [{
                         identifier: "open-unicode-picker",
                         provider: "unicode",
@@ -264,7 +265,7 @@ Singleton {
             show: false,
             impl: {
                 type: "js",
-                queryFn: (p, q) => {
+                queryFn: (p, q) => { // TODO: full provider impl, use dfiles/dsearch api/ipc?
                     return [{
                         identifier: "open-folder",
                         provider: "files",
@@ -359,18 +360,6 @@ Singleton {
         console.error(`[.] definition: ${JSON.stringify(data[provider])}`);
         console.error(`[.] Query: '${query}'`);
         LauncherState.errorMessage = `Invalid provider definition for: '${provider}'`;
-    }
-
-    function queryErrorEntry(text, subtext, log) {
-        if (log) {  }
-        return entryComp.createObject(null, {
-            identifier: "query-error",
-            provider: "#query-error",
-            text: text,
-            subtext: subtext,
-            icon: "error",
-            type: "error",
-        });
     }
 
     function queryGlobal(query) {
@@ -530,9 +519,6 @@ Singleton {
                 // TODO! more robust method
                 LauncherState.openProvider(entry?.identifier);
                 return { close: false };
-            case "#query-error":
-                // NO-OP
-                return null;
             default:
                 console.log("[Launcher][activate] unknown virtual provider: '" + provider + "'");
                 return { close: false, errorMessage: "Unknown virtual provider: '" + provider + "'" };

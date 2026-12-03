@@ -19,7 +19,8 @@ Rectangle {
         id: debugText
         anchors.fill: parent
         anchors.margins: 10
-        text: JSON.stringify(LauncherState.activeProviderData, null, 1)
+        text: `Vol: ${Audio.volume}\nBatt: ${Battery.value}` + "\n\n" +
+            JSON.stringify(LauncherState.activeProviderData, null, 1)
         font.family: Fonts.mono
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         width: 400

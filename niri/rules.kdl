@@ -27,6 +27,10 @@ window-rule {
 window-rule {
     match is-focused=false
     opacity 0.8
+
+    // Except in these cases
+    exclude title="^Picture-in-Picture$"
+    exclude app-id="^zen$" title="YouTube — Zen Browser$"
 }
 
 // This may be a mistake, but "urgent is float"
@@ -58,11 +62,6 @@ window-rule {
     }
 }
 
-window-rule {
-    match title="^Picture-in-Picture$"
-    opacity 1.0
-}
-
 // Example: block out two password managers from screen capture.
 window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
@@ -82,6 +81,7 @@ window-rule {
 // Apps I trust to open at a reasonable size
 window-rule {
     match app-id="^kitty$"
+    match app-id="^btop$"
     match app-id="^Thunar$"
     match app-id=r#"^dev\.duxlabs\.files"#
     match app-id="^xdg-desktop-portal"
@@ -107,6 +107,7 @@ window-rule {
 
 window-rule {
     match app-id="^firefox$"
+    tiled-state true
     default-column-width { proportion 0.7; }
 }
 
@@ -118,20 +119,19 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^org\.mozilla\.Thunderbird$"#
-    min-width 800 // still kinda small for the main window but fine
-}
-
-window-rule {
     match app-id=r#"^org\.mozilla\.Thunderbird$"# title="Instant messaging status"
     match app-id="^Thunar$" title="^Rename"
     open-floating true
 }
 
 window-rule {
+    match app-id=r#"^org\.mozilla\.Thunderbird$"#
+    min-width 800 // still kinda small for the main window but fine
+}
+
+window-rule {
     match app-id="^btop$"
     min-width 825 // roughly 80 columns in kitty on my laptop
-    default-column-width { };
 }
 
 window-rule {
@@ -145,11 +145,12 @@ window-rule {
 window-rule {
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"
+    block-out-from "screen-capture" kind="hide"
 }
 
 window-rule {
     match title="^Polkit Agent$"
-    // match app-id=r#"^dev\.duxlabs\.files\.chooser$"#
+    match app-id=r#"^dev\.duxlabs\.files\.chooser$"#
 
     open-floating true
     open-focused true

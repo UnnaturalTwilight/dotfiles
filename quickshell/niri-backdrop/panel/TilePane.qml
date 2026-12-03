@@ -151,10 +151,8 @@ Rectangle {
 
                 background: PercentBar {
                     id: volumeBar
-                    Layout.row: 1
-                    Layout.fillWidth: true
                     implicitHeight: 12
-                    value: volumeControl.visualPosition
+                    value: Audio.volume
                     active: !Audio.muted
                 }
                 handle: null

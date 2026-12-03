@@ -19,7 +19,7 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "overlay-qs-" + modelData.name
     color: "transparent"
     surfaceFormat.opaque: false
@@ -67,6 +67,9 @@ PanelWindow {
         id: panels
         // screen: modelData
         visible: overlayPanel.panelVisible
+        onNeedsKeyboardFocus: (focused) => {
+            overlayPanel.WlrLayershell.keyboardFocus = focused ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        }
     }
 
     ListView {
@@ -84,7 +87,11 @@ PanelWindow {
         model: ScriptModel {
             values: NotifServer.list.filter(notif => notif?.onscreen)
         }
-        delegate: Notification {}
+        delegate: Notification {
+            onNeedsKeyboardFocus: (focused) => {
+                overlayPanel.WlrLayershell.keyboardFocus = focused ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+            }
+        }
 
         add: Transition {
             NumberAnimation {

@@ -3,28 +3,28 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import QtQuick
-import QtQuick.VectorImage
-import QtQuick.Effects
+import QtQuick.Controls.impl
 
-VectorImage {
+IconLabel {
     id: root
 
     property string iconName: "unknown"
-    source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + iconName + ".svg"
+    property string source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + iconName + ".svg"
 
     property int size: 24
     property color colour: "white"
 
     width: size
     height: size
-    fillMode: VectorImage.PreserveAspectFit
-    preferredRendererType: VectorImage.CurveRenderer
 
-    layer.enabled: true
-    layer.effect: MultiEffect {
-        colorization: 1.0
-        colorizationColor: root.colour
+    icon {
+        source: source
+        height: height
+        width: width
     }
+
+    defaultIconColor: root.colour
+    opacity: root.enabled ? 1 : 0.6
 
     Behavior on opacity {
         NumberAnimation {

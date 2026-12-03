@@ -110,7 +110,7 @@ function activatePower(provider, entry, action, query) {
       Quickshell.execDetached(["systemctl", "soft-reboot"]);
       break;
     case "reboot-windows":
-      Quickshell.execDetached(["systemctl", "reboot", "--boot-loader-entry=auto-windows"]);
+      Quickshell.execDetached(["systemctl", "reboot", "--boot-loader-entry=windows.conf"]);
       break;
     case "reboot-bios":
       Quickshell.execDetached(["systemctl", "reboot", "--firmware-setup"]);

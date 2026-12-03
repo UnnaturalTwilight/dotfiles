@@ -1,6 +1,7 @@
 // NotifData.qml
 
-import Quickshell
+// Rewrites requires Quickshell be in scope
+import Quickshell // qmllint disable unused-imports
 import Quickshell.Services.Notifications
 import QtQuick
 
@@ -38,16 +39,21 @@ QtObject {
     property string category: hints?.category || "default"
     property bool hasProgress: hints?.value !== undefined
     property real progress: hints?.value / 100
-    property var defaultAction: () => {
-        const action = root.actions.find(a => a.default);
-        action ? action.invoke() : root.dismiss();
-    }
 
     readonly property Timer timer: Timer {
         running: root.expireTimeout > 0 && root.urgency !== NotificationUrgency.Critical
         interval: root.expireTimeout
         onTriggered: {
             root.expire();
+        }
+    }
+
+    function defaultAction(): void {
+        const action = root.actions.find(a => a.default);
+        if (action) {
+            action.invoke();
+        } else {
+            dismiss();
         }
     }
 
@@ -61,8 +67,9 @@ QtObject {
     function dismiss(): void {
         if (root.temporary) {
             close();
+        } else {
+            root.onscreen = false;
         }
-        root.onscreen = false;
     }
 
     function expire(): void {

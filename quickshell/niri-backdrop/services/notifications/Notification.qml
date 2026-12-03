@@ -25,6 +25,8 @@ Rectangle {
     border.color: modelData?.urgency === NotificationUrgency.Critical ? Colours.power1 : Colours.frost0
     border.width: 2
 
+    signal needsKeyboardFocus(focused: bool)
+
     MouseArea {
         anchors.fill: parent
         cursorShape: bodyText.hoveredLink != "" ? Qt.PointingHandCursor : Qt.ArrowCursor
@@ -263,6 +265,10 @@ Rectangle {
 
                 onPressed: root.modelData?.timer.stop()
                 Keys.onPressed: function (event) {
+                    if (event.key === Qt.Key_Escape) {
+                        focus = false;
+                        event.accepted = true;
+                    }
                     if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                         root.modelData?.notification?.sendInlineReply(notifInlineReplyTextField.text);
                         event.accepted = true;
@@ -276,6 +282,10 @@ Rectangle {
                     radius: 8
                 }
 
+                // TODO: persistent focus when the list changes
+                activeFocusOnPress: true
+                onActiveFocusChanged: root.needsKeyboardFocus(activeFocus);
+
                 SvgIcon {
                     id: notifInlineReplySend
                     iconName: "actions/send"
@@ -287,13 +297,6 @@ Rectangle {
                         right: parent.right
                         rightMargin: root.padding / 2
                         verticalCenter: parent.verticalCenter
-                    }
-
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: 250
-                            easing.type: Easing.Linear
-                        }
                     }
 
                     MouseArea {

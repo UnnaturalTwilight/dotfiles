@@ -23,6 +23,8 @@ Rectangle {
 
     property int margin: 10
 
+    signal needsKeyboardFocus(focused: bool)
+
     Text {
         id: label
         text: "Notifications"
@@ -98,6 +100,7 @@ Rectangle {
 
         delegate: Notification {
             implicitWidth: parent?.width ?? 300
+            onNeedsKeyboardFocus: (focused) => notifications.needsKeyboardFocus(focused)
         }
 
         add: Transition {

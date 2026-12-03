@@ -50,9 +50,9 @@ binds {
     XF86MonBrightnessDown   allow-when-locked=true { spawn "qs" "--config" "niri-backdrop" "ipc" "call" "brightness" "set" "10%-"; }
 
     // Multimedia keys, these don't quite work due to different devices making different dumb assumptions about how they work
-    XF86AudioNext   allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPause  allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioPlay   allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext   allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev   allow-when-locked=true { spawn "playerctl" "previous"; }
 
     // "start" menu

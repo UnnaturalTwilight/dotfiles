@@ -23,6 +23,8 @@ Item {
     }
     implicitWidth: 550 - (2 * margin)
 
+    signal needsKeyboardFocus(focused: bool)
+
     property Region blurZone: Region {
         Region {
             item: tabContentZone
@@ -100,6 +102,7 @@ Item {
         NotifPane {
             radius: panels.radius
             margin: panels.margin
+            onNeedsKeyboardFocus: (focused) => panels.needsKeyboardFocus(focused)
         }
 
         NetworkPane {

@@ -91,6 +91,8 @@ alias -s md='bat --italic-text=always'
 # Global Alias to view long help in bat
 alias -g -- --HELP='--help 2>&1 | bat --language=help --style=plain --color=always'
 
+READNULLCMD=bat
+
 function print-script() {
   local file="$(which $1)"
   [[ -e $file ]] && bat $file || echo $file

@@ -55,7 +55,6 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: symbolBar.top
             anchors.bottomMargin: -4
-            height: size + 2
         }
 
         PercentBar {

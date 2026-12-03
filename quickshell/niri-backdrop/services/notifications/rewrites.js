@@ -104,7 +104,8 @@ function rewriteActions(actions, notif) {
     let activateIdx = actions.findIndex(a => a.text == "Activate");
     if (activateIdx != -1) {
       rewrittenActions[activateIdx].invoke = () => {
-        openThunderbird(notif);
+        // this is nessary due to how I run thunderbird in the background
+        Quickshell.execDetached(["systemctl", "--user", "start", "thunderbird.service"]);
         notif.actions[activateIdx].invoke();
       };
       rewrittenActions[activateIdx].default = true;
@@ -112,11 +113,4 @@ function rewriteActions(actions, notif) {
   }
 
   return rewrittenActions;
-}
-
-function openThunderbird(notif) {
-  // this is nessary due to how I run thunderbird in the background
-  // const cmd = "$HOME/.config/scripts/niri_spawnjump.py $HOME/Monolith/birdmanager/stop-headless-and-launch.sh org.mozilla.Thunderbird";
-  // Quickshell.execDetached(["sh", "-c", cmd]);
-  Quickshell.execDetached(["systemctl", "--user", "start", "thunderbird.service"]);
 }

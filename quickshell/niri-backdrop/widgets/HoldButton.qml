@@ -1,12 +1,14 @@
 // HoldButton.qml
+import Quickshell
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl
 import QtQuick.Shapes
 
 import qs.config
 
 DelayButton {
-    id: root
+    id: control
     required property string symbol
     property int buttonSize: 60
 
@@ -16,57 +18,66 @@ DelayButton {
     property color fgColor: Colours.gray
     property color activeColor: Colours.power1
 
-    text: root.symbol
+    text: control.symbol
     delay: 1000
     implicitHeight: buttonSize
     implicitWidth: buttonSize
 
-    contentItem: null
-    SvgIcon {
-        anchors.centerIn: parent
-        iconName: root.symbol
-        size: root.buttonSize * 0.7
-        colour: root.hovered ? root.activeColor : root.fgColor
+    icon {
+        source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + control.symbol + ".svg"
+        height: control.buttonSize * 0.7
+        width: control.buttonSize * 0.7
+    }
+
+    display: AbstractButton.IconOnly
+
+    contentItem: IconLabel {
+        spacing: control.spacing
+        mirrored: control.mirrored
+        display: control.display
+
+        icon: control.icon
+        defaultIconColor: control.hovered ? control.activeColor : control.fgColor
+        opacity: control.enabled ? 1 : 0.6
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 100
+            }
+        }
     }
 
     background: Rectangle {
         anchors.fill: parent
-        radius: root.buttonSize / 4
-        color: root.bgColor
-        border.color: root.borderColor
+        radius: control.buttonSize / 4
+        color: control.bgColor
+        border.color: control.borderColor
         border.width: 2
 
-        Rectangle {
-            anchors.fill: parent
-            color: root.hovered ? root.bgColorHover : "transparent"
-            radius: root.buttonSize / 4
-        }
-    }
-
-    Shape {
-        anchors.centerIn: parent
-        implicitWidth: parent.width
-        height: parent.height
-        preferredRendererType: Shape.CurveRenderer
-        ShapePath {
-            property int lineweight: 4
-            //p = 2 * [ a + b - r * ( 4 - π ) ]
-            property real perimeter: 2 * (2 * root.buttonSize - (root.buttonSize / 4) * (4 - Math.PI))
-            strokeWidth: lineweight
-            strokeColor: root.hovered ? Colours.power1 : Colours.polar2
-            strokeStyle: ShapePath.DashLine
-            dashPattern: [root.progress * (perimeter / lineweight), (perimeter / lineweight) - (root.progress * (perimeter / lineweight))]
-            dashOffset: -(root.buttonSize / 4) / lineweight
-            startX: 0
-            startY: 0
-            PathRectangle {
-                width: root.buttonSize
-                height: root.buttonSize
-                radius: root.buttonSize / 4
-                bevel: false
+        Shape {
+            anchors.centerIn: parent
+            implicitWidth: parent.width
+            height: parent.height
+            preferredRendererType: Shape.CurveRenderer
+            ShapePath {
+                // p = 2 * [ a + b - r * ( 4 - π ) ]
+                property real perimeter: 2 * (2 * control.buttonSize - (control.buttonSize / 4) * (4 - Math.PI))
+                strokeWidth: 4
+                strokeColor: control.activeColor
+                strokeStyle: ShapePath.DashLine
+                dashPattern: [control.progress * (perimeter / strokeWidth), (perimeter / strokeWidth) - (control.progress * (perimeter / strokeWidth))]
+                dashOffset: -(control.buttonSize / 4) / strokeWidth
+                startX: 0
+                startY: 0
+                PathRectangle {
+                    width: control.buttonSize
+                    height: control.buttonSize
+                    radius: control.buttonSize / 4
+                    bevel: false
+                }
+                capStyle: ShapePath.RoundCap
+                fillColor: control.hovered ? control.bgColorHover : "transparent"
             }
-            capStyle: ShapePath.RoundCap
-            fillColor: "transparent"
         }
     }
 }
