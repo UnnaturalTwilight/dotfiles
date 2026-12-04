@@ -1,28 +1,42 @@
-#! /usr/bin/bash
+#!/usr/bin/zsh
 # Script to produce the custom user socket files needed to not have ~/.gnugp
 
-export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:="$HOME/.config"}
+# Print an error message and exit
+function exitmessage() { echo $@; exit 1 }
 
-if [ -z "${GNUPGHOME}" ]; then
-  echo "\$GNUPGHOME is not set. Please set it to ${XDG_CONFIG_HOME}/gnupg"
-  exit 1
-fi
+# Move FILE to FILE.bak
+function backupfile() { mv -T "$1" "$1.bak" 2>/dev/null }
+
+[[ -n "${XDG_CONFIG_HOME}" ]] || exitmessage "Error: \$XDG_CONFIG_HOME is not set"
+[[ -n "${XDG_DATA_HOME}" ]] || exitmessage "Error: \$XDG_DATA_HOME is not set"
+
+dotfiles=${DOTFILES_REPO:-"$HOME/dotfiles"}
+builtin cd "${dotfiles}" || exitmessage "Error: Set \$DOTFILES_REPO if the repo isn't at ~/dotfiles"
+
+mkdir -p "${XDG_CONFIG_HOME}/environment.d"
+ln -sfbr --suffix=.bak --target-directory="${XDG_CONFIG_HOME}/environment.d" ./environment.d/20-gnupg.conf
+
+source "${XDG_CONFIG_HOME}/environment.d/20-gnupg.conf" ||
+  exitmessage "Error: Failed to read \$GNUPGHOME from \$XDG_CONFIG_HOME/environment.d/20-gnupg.conf"
+export GNUPGHOME
 
 echo "Setting up GPG systemd user socket files..."
 echo "GNUPGHOME: ${GNUPGHOME}"
-mkdir -m 700 "${GNUPGHOME}"
+mkdir -p --mode=700 "${GNUPGHOME}"
 
 socketdir=$(gpgconf --list-dirs socketdir | sed s/'\/run\/user\/.*\/gnupg'/'%t\/gnupg'/)
 echo "Socket directory: ${socketdir}"
-mkdir -p "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d"
+mkdir -p "${XDG_CONFIG_HOME}/systemd/user"
 
-mv "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d/override.conf" "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d/override.conf.bak" 2>/dev/null
-cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d/override.conf"
-[Service]
-Environment="GNUPGHOME=%h/.local/share/gnupg"
-EOF
+# Not needed with as GNUPGHOME is set by environment.d/20-gnupg.conf
+#mkdir -p "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d"
+#backupfile "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d/override.conf"
+#cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.service.d/override.conf"
+#[Service]
+#Environment="GNUPGHOME=%h/.local/share/gnupg"
+#EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.socket" "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent.socket"
 [Unit]
 Description=GnuPG cryptographic agent and passphrase cache
@@ -35,7 +49,7 @@ SocketMode=0600
 DirectoryMode=0700
 EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-ssh.socket" "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-ssh.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-ssh.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-ssh.socket"
 [Unit]
 Description=GnuPG cryptographic agent (ssh-agent emulation)
@@ -49,7 +63,7 @@ SocketMode=0600
 DirectoryMode=0700
 EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-extra.socket" "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-extra.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-extra.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-extra.socket"
 [Unit]
 Description=GnuPG cryptographic agent and passphrase cache (restricted)
@@ -63,7 +77,7 @@ SocketMode=0600
 DirectoryMode=0700
 EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-browser.socket" "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-browser.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-browser.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/gpg-agent-browser.socket"
 [Unit]
 Description=GnuPG cryptographic agent and passphrase cache (access for web browsers)
@@ -77,7 +91,7 @@ SocketMode=0600
 DirectoryMode=0700
 EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/dirmngr.socket" "${XDG_CONFIG_HOME}/systemd/user/dirmngr.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/dirmngr.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/dirmngr.socket"
 [Unit]
 Description=GnuPG network certificate management daemon
@@ -89,7 +103,7 @@ SocketMode=0600
 DirectoryMode=0700
 EOF
 
-mv "${XDG_CONFIG_HOME}/systemd/user/keyboxd.socket" "${XDG_CONFIG_HOME}/systemd/user/keyboxd.socket.bak" 2>/dev/null
+backupfile "${XDG_CONFIG_HOME}/systemd/user/keyboxd.socket"
 cat << EOF > "${XDG_CONFIG_HOME}/systemd/user/keyboxd.socket"
 [Unit]
 Description=GnuPG public key management service

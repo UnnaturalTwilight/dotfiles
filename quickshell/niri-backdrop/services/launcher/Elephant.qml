@@ -175,7 +175,7 @@ Singleton {
             } else {
                 if (System.debugMode) { console.log(`[Elephant][msg: ${msg.id}][item] '${msg.item.identifier}' from provider '${msg.item.provider}'`); }
             }
-            pending.push(msg.item);
+            pending.push(resultEntry(msg.item));
         }
 
         if (msg.type === "done") {
@@ -320,7 +320,7 @@ Singleton {
 
         // Push the pending results to the results list
         for (const item of pending) {
-            LauncherState.results.append(resultEntry(item));
+            LauncherState.results.append(item);
         }
 
         // Query the fallback provider, if one is available, and append the result to the results list
@@ -342,9 +342,10 @@ Singleton {
             subtext: item?.subtext ?? "",
             icon: item?.icon ?? "",
             type: item?.type ?? "item",
+            score: item?.score ?? 0,
             hints: {
                 active: true,
-                score: item?.score, // TODO: move to toplevel of item so that it can be used for sorting global
+                score: item?.score, // TODO: dedupe with toplevel score
                 state: item?.state,
                 preview: item?.preview,
                 preview_type: item?.preview_type,
@@ -434,6 +435,13 @@ Singleton {
 
                 // Make the subtext look a little nicer
                 entry.subtext = `${info[1]}  ·  ${info[0]}  ·  󱄠 ${info[2]}%`;
+
+                // HACK! Janky way to sort the results by player
+                if (info[0] === "mpd") {
+                    entry.score = 1000;
+                } else {
+                    entry.score = info[0].codePointAt(0) ?? 0;
+                }
 
                 // Action button definitions
                 entry.actions.buttons = {

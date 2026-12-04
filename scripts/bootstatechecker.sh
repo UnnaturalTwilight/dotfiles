@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 # Script to throw a couple of notifications if the system is not booted in a certain state.
 
 # check mount state of windows partition
@@ -12,8 +12,9 @@ fi
 
 # bluez 5.86 is bugged and causes elephant bluetooth to not work.
 # this checks for the bugged behavior and notifies if it is detected.
+# If bluez is working, try to connect to my headphones
 if bluetoothctl show | read -t 1; then
-    :
+    bluetoothctl connect "58:18:62:E9:48:B8"
 else
     notify-send "Bluez is broken" "bluetoothctl show produced no output" --urgency=critical --app-name="Boot State Checker"
 fi

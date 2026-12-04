@@ -22,6 +22,9 @@ QtObject {
     // Type of the entry
     property string type: "item"
 
+    // Score of the entry
+    property int score: 0
+
     // Misc hints for the entry
     // DOCS: what hints?
     property var hints: ({})

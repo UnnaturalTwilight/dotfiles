@@ -93,10 +93,6 @@ window-rule {
 
 // Make some app allways open full width
 window-rule {
-    // GIMP app ID contains the version like "gimp-2.99",
-    // so we only match the beginning (with ^) and not the end.
-    // match app-id="^gimp"
-
     match app-id="^zen$"
     match app-id="^factorio$"
 
@@ -107,6 +103,7 @@ window-rule {
 
 window-rule {
     match app-id="^firefox$"
+
     tiled-state true
     default-column-width { proportion 0.7; }
 }
@@ -115,27 +112,36 @@ window-rule {
     match app-id="^wev$"
     match app-id=r#"^io\.github\.Qalculate\.qalculate-qt$"#
     match app-id="gp_saml_gui.py"
+
     default-column-width { proportion 0.3; }
 }
 
 window-rule {
     match app-id=r#"^org\.mozilla\.Thunderbird$"# title="Instant messaging status"
     match app-id="^Thunar$" title="^Rename"
+    match app-id="^zen$" title="^Settings$"
+    match app-id=r#"^dev\.zed\.Zed$"# title="^Zed — Settings$"
+
     open-floating true
 }
 
 window-rule {
     match app-id=r#"^org\.mozilla\.Thunderbird$"#
-    min-width 800 // still kinda small for the main window but fine
+
+    // still kinda small for the main window but fine
+    min-width 800
 }
 
 window-rule {
     match app-id="^btop$"
-    min-width 825 // roughly 80 columns in kitty on my laptop
+
+    // roughly 80 columns in kitty on my laptop
+    min-width 825
 }
 
 window-rule {
     match app-id="^Windscribe"
+
     max-width 350
     max-height 350
     draw-border-with-background true
@@ -144,6 +150,7 @@ window-rule {
 // https://niri-wm.github.io/niri/Application-Issues.html#steam
 window-rule {
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+
     default-floating-position x=10 y=10 relative-to="bottom-right"
     block-out-from "screen-capture" kind="hide"
 }
@@ -156,7 +163,7 @@ window-rule {
     open-focused true
 
     // for dev purposes
-    // open-on-output "eDP-1"
+    //open-on-output "eDP-1"
 }
 
 window-rule {

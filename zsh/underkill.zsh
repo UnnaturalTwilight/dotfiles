@@ -7,9 +7,7 @@ export EDITOR=${EDITOR:="edit"}
 # Kitty-specific aliases and functions, dependent shell integration // kittens
 # Making the assumption that if we're in kitty, the shell integration is loaded
 if [[ "$TERM" == "xterm-kitty" ]] {
-  function uni-copy() {
-    kitten unicode-input | tee >(wl-copy -n)
-  }
+  function uni-copy() { kitten unicode-input | tee >(wl-copy -n) }
 
   # This assumes that kitty is set up as the difftool in git
   alias kdiff-git='git difftool --no-symlinks --dir-diff'

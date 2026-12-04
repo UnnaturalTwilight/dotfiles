@@ -168,6 +168,10 @@ binds {
     Mod+Shift+8 { move-window-to-workspace 8; }
     Mod+Shift+9 { move-window-to-workspace 9; }
 
+    // My laptop has this key shortcut in hardware on its media row
+    // I can't think of any better use, so it will open a new workspace.
+    Mod+P { focus-workspace 99; }
+
     // Switches focus between the current and the previous workspace.
     Mod+Shift+Tab { focus-workspace-previous; }
 
