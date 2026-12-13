@@ -13,6 +13,7 @@ import qs.widgets
 FloatingWindow {
     id: promptWindow
     title: "Polkit Agent"
+    appId: "qs-polkit-prompt"
 
     required property PolkitAgent agent
     property size windowSize: Qt.size(400, 400)

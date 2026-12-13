@@ -1,5 +1,5 @@
 #!/usr/bin/zsh
-# Setup the simlinks between .config and this repo
+# Setup the symlinks between ~/.config and this repo
 
 # Print an error message and exit
 function exitmessage() { echo $@; exit 1 }

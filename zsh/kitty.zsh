@@ -4,10 +4,8 @@
 
 setopt COMBINING_CHARS
 
-if [[ -n "$KITTY_PUBLIC_KEY" ]] {
-  # Loading shell integration over ssh is broken, fix it
-  export KITTY_INSTALLATION_DIR=${KITTY_INSTALLATION_DIR:="/usr/lib/kitty"}
-}
+# Loading shell integration over ssh is broken, fix it
+export KITTY_INSTALLATION_DIR=${KITTY_INSTALLATION_DIR:="/usr/lib/kitty"}
 
 # Load kitty shell integration
 if [[ -n "$KITTY_INSTALLATION_DIR" ]] {

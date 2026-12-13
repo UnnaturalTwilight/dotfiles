@@ -1,4 +1,6 @@
 // quickshell/niri-backdrop/shell.qml
+//@ pragma DiskCache
+//@ pragma RenderControl
 
 import Quickshell
 import QtQuick

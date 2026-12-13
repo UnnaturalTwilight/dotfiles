@@ -8,6 +8,7 @@ import QtQuick.Layouts
 
 import qs.config
 import qs.services
+import qs.services.devices
 import qs.widgets
 
 Rectangle {
@@ -40,9 +41,7 @@ Rectangle {
         anchors.margins: netPane.margin
         spacing: netPane.margin
         implicitHeight: Math.min(contentHeight, 480)
-        model: ScriptModel {
-            values: Devices.bluetooth.sort(Devices.bluetoothDeviceSorting)
-        }
+        model: Devices.bluetooth
         delegate: DeviceListEntry {}
 
         add: Transition {
@@ -79,7 +78,6 @@ Rectangle {
 
     component DeviceListEntry: Rectangle {
         id: btDevice
-        required property var modelData
         height: 50
         width: bluetoothList.width
         radius: netPane.radius
@@ -87,21 +85,22 @@ Rectangle {
         border.color: btDevice.working ? Colours.aurora4 : "transparent"
         border.width: 2
 
-        property bool working: modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting
+        required property var modelData
+        property bool working: modelData.bluetooth.state === BluetoothDeviceState.Connecting || modelData.bluetooth.state === BluetoothDeviceState.Disconnecting
 
         SvgIcon {
             id: deviceIcon
-            iconName: Devices.getIcon(btDevice.modelData.name, btDevice.modelData.icon || "bluetooth")
+            iconName: btDevice.modelData.icon.svg
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             anchors.margins: netPane.margin
             size: 32
-            colour: btDevice.modelData.connected ? Colours.mana2 : Colours.gray
+            colour: btDevice.modelData.bluetooth.connected ? Colours.mana2 : Colours.gray
         }
 
         Text {
             text: btDevice.modelData.name
-            color: btDevice.modelData.connected ? Colours.text : Colours.gray
+            color: btDevice.modelData.bluetooth.connected ? Colours.text : Colours.gray
             font.family: Fonts.mono
             font.pixelSize: 20
             padding: 8
@@ -112,19 +111,19 @@ Rectangle {
 
         SvgIcon {
             id: deviceBatteryIcon
-            iconName: Battery.icons[Math.round(10 - (btDevice.modelData.battery * 10))]
+            iconName: btDevice.modelData.battery.icon
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             anchors.margins: netPane.margin
             size: 32
-            colour: btDevice.modelData.battery > 0.2 ? Colours.snow0 : Colours.aurora0
-            visible: btDevice.modelData.batteryAvailable
+            colour: btDevice.modelData.battery.level > 0.2 ? Colours.snow0 : Colours.aurora0
+            visible: btDevice.modelData.battery.available
         }
 
         MouseArea {
             id: deviceMouseArea
             anchors.fill: parent
-            onClicked: btDevice.modelData.connected ? btDevice.modelData.disconnect() : btDevice.modelData.connect()
+            onClicked: btDevice.modelData.bluetooth.connected ? btDevice.modelData.bluetooth.disconnect() : btDevice.modelData.bluetooth.connect()
             hoverEnabled: true
         }
     }

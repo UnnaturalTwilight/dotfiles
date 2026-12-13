@@ -8,9 +8,8 @@ import QtQuick
 Singleton {
     id: root
 
-    readonly property var players: [...Mpris.players.values]
-
-    readonly property var mpd: [...Mpris.players.values].find(s => s.dbusName === "org.mpris.MediaPlayer2.mpd")
+    readonly property var players: Mpris.players.values
+    readonly property var mpd: Mpris.players.values.find(s => s.dbusName === "org.mpris.MediaPlayer2.mpd")
 
     readonly property var title: mpd?.trackTitle || "Unknown Track"
     readonly property var artist: mpd?.trackArtist || "Unknown Artist"
@@ -23,21 +22,10 @@ Singleton {
 
     readonly property real progress: mpd ? (mpd.position / mpd.length) : 0
 
-    function toggle() {
-        if (mpd && mpd.canTogglePlaying) {
-            mpd.togglePlaying();
-        }
-    }
+    function play() { if (mpd && mpd.canPlay) { mpd.play(); } }
+    function pause() { if (mpd && mpd.canPause) { mpd.pause(); } }
+    function toggle() { if (mpd && mpd.canTogglePlaying) { mpd.togglePlaying(); } }
 
-    function next() {
-        if (mpd && mpd.canGoNext) {
-            mpd.next();
-        }
-    }
-
-    function previous() {
-        if (mpd && mpd.canGoPrevious) {
-            mpd.previous();
-        }
-    }
+    function next() { if (mpd && mpd.canGoNext) { mpd.next(); } }
+    function previous() { if (mpd && mpd.canGoPrevious) { mpd.previous(); } }
 }

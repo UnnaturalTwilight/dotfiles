@@ -25,7 +25,7 @@ alias music-dl='wl-copy -c && wl-paste -w $XDG_CONFIG_HOME/scripts/music-dl-echo
 function screen-record() {
   gpu-screen-recorder -w portal -a default_output \
     -restore-portal-session yes -df yes \
-    -o "$HOME/Videos/Screencapture/Video_$(date +%Y-%m-%d_%H-%M-%S).mp4" "$@"
+    -o "$HOME/Videos/Screencapture/$(strftime "%Y-%m-%d_%H-%M-%S").mp4" "$@"
 }
 
 case $XDG_CURRENT_DESKTOP in

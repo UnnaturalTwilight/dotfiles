@@ -4,11 +4,13 @@ PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target
 AssertPathExists=%E/quickshell/%i/shell.qml
+AssertPathExists=%E/quickshell/%i/shell.py
 
 [Service]
 Type=exec
 Environment="QT_QPA_PLATFORM=wayland" "QT_QPA_PLATFORMTHEME=gtk3"
-ExecStart=qs --no-duplicate --config %i
+#ExecStart=qs --no-duplicate --config %i
+ExecStart=%E/quickshell/%i/shell.py --no-duplicate
 Slice=session.slice
 Restart=on-failure
 

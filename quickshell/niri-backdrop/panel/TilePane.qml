@@ -62,8 +62,8 @@ Rectangle {
             onClicked: Audio.toggleMute()
 
             contentItem: SvgIcon {
-                iconName: Audio.icon
-                scale: 1.0 * (Audio.extraProps.iconDisplaySize / 80.0)
+                iconName: Audio.device.icon.svg
+                scale: 1.0 * (Audio.device.icon.size / 80.0)
                 colour: audioIcon.hovered ? Colours.power1 : Colours.gray
                 opacity: Audio.muted ? 0.5 : 1.0
                 anchors.centerIn: parent
@@ -115,7 +115,7 @@ Rectangle {
                 Layout.alignment: Qt.AlignRight
 
                 SvgIcon {
-                    iconName: Audio.extraProps.batteryIcon ?? "battery/unknown"
+                    iconName: Audio.device.battery.icon
                     colour: Colours.snow0
                     size: 40
                     scale: 0.5
@@ -123,7 +123,7 @@ Rectangle {
                     Layout.preferredHeight: size
                     Layout.margins: -15
                     Layout.alignment: Qt.AlignRight
-                    visible: Audio.extraProps.batteryIcon
+                    visible: Audio.device.battery.available
                 }
 
                 SvgIcon {
@@ -135,7 +135,7 @@ Rectangle {
                     Layout.preferredHeight: size
                     Layout.margins: -15
                     Layout.alignment: Qt.AlignRight
-                    visible: Audio.extraProps.bluetooth
+                    visible: Audio.bluetooth
                 }
             }
 
@@ -212,7 +212,7 @@ Rectangle {
 
             SvgIcon {
                 id: batteryIcon
-                iconName: Battery.icons[Battery.iconIdx]
+                iconName: Icons.getBatteryIcon(Battery.value, Battery.charging)
                 size: 140
                 scale: 0.5
                 colour: Colours.gray

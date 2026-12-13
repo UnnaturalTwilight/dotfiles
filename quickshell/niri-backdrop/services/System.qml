@@ -39,9 +39,7 @@ Singleton {
 
     readonly property ShellScreen primaryScreen: {
         for (let i = 0; i < Quickshell.screens.length; i++) {
-            if (Quickshell.screens[i].name === "eDP-1") {
-                return Quickshell.screens[i];
-            }
+            if (Quickshell.screens[i].name === "eDP-1") { return Quickshell.screens[i]; }
         }
         // in case eDP-1 is not found, just return the first screen
         if (debugMode) { console.log("[System] eDP-1 not found, defaulting to first screen"); }
@@ -54,54 +52,27 @@ Singleton {
         id: qsIPC
         target: "qs"
 
-        function reload() {
-            Quickshell.reload(false);
-        }
-
-        function hardReload() {
-            Quickshell.reload(true);
-        }
-
-        function setDebugMode(mode: bool) {
-            persist.debugMode = mode;
-        }
+        function reload() { Quickshell.reload(false); }
+        function hardReload() { Quickshell.reload(true); }
+        function setDebugMode(mode: bool) { persist.debugMode = mode; }
     }
 
     IpcHandler {
         id: panelIPC
         target: "panel"
 
-        function toggle() {
-            persist.panelVisible = !persist.panelVisible;
-        }
-
-        function setVisible(visible: bool) {
-            persist.panelVisible = visible;
-        }
-
-        function setTab(tab: int) {
-            persist.panelTab = tab;
-        }
+        function toggle() { persist.panelVisible = !persist.panelVisible; }
+        function setVisible(visible: bool) { persist.panelVisible = visible; }
+        function setTab(tab: int) { persist.panelTab = tab; }
     }
 
     IpcHandler {
         id: launcherIPC
         target: "launcher"
 
-        function toggle() {
-            LauncherState.toggle();
-        }
-
-        function toggleProvider(provider: string) {
-            LauncherState.toggle(provider);
-        }
-
-        function open() {
-            LauncherState.openWindow();
-        }
-
-        function openProvider(provider: string) {
-            LauncherState.openProvider(provider);
-        }
+        function toggle() { LauncherState.toggle(); }
+        function toggleProvider(provider: string) { LauncherState.toggle(provider); }
+        function open() { LauncherState.openWindow(); }
+        function openProvider(provider: string) { LauncherState.openProvider(provider); }
     }
 }

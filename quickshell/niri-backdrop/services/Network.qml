@@ -49,14 +49,10 @@ Singleton {
         // Connected > Wifi > Other
         let aScore = 0;
         let bScore = 0;
-        if (a.connected)
-            aScore += 2;
-        if (a.type === DeviceType.Wifi)
-            aScore += 1;
-        if (b.connected)
-            bScore += 2;
-        if (b.type === DeviceType.Wifi)
-            bScore += 1;
+        if (a.connected) { aScore += 2; }
+        if (b.connected) { bScore += 2; }
+        if (a.type === DeviceType.Wifi) { aScore += 1; }
+        if (b.type === DeviceType.Wifi) { bScore += 1; }
         return bScore - aScore;
     }
 

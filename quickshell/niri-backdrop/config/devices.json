@@ -1,0 +1,53 @@
+{
+  "WH-1000XM4C": {
+    "sort": 40,
+    "type": "headphones",
+    "icon": {
+      "svg": "devices/headphones",
+      "size": 70
+    },
+    "data": {
+      "symbolVolumeScale": 0.5
+    }
+  },
+  "Hearing Aids": {
+    "sort": 35,
+    "type": "earbuds",
+    "icon": {
+      "svg": "devices/earbuds",
+      "size": 70
+    }
+  },
+  "Sesh ANC Active": {
+    "sort": 25,
+    "type": "earbuds",
+    "icon": {
+      "svg": "devices/earbuds",
+      "size": 70
+    }
+  },
+  "JBL TUNE770NC": {
+    "sort": 25,
+    "type": "headphones",
+    "icon": {
+      "svg": "devices/headphones",
+      "size": 70
+    }
+  },
+  "Bitmap": {
+    "sort": 30,
+    "type": "phone",
+    "icon": {
+      "svg": "devices/phone",
+      "size": 70
+    }
+  },
+  "Internal Speakers": {
+    "sort": -10,
+    "type": "speaker",
+    "icon": {
+      "svg": "devices/speaker",
+      "size": 80
+    }
+  }
+}

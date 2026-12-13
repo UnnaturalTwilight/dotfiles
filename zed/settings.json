@@ -12,6 +12,7 @@
     "light": "One Light",
     "dark": "VSCode Modern Dark",
   },
+
   "base_keymap": "VSCode",
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_fallbacks": ["JetBrains Mono", ".ZedMono"],
@@ -24,13 +25,13 @@
   "use_system_path_prompts": false,
 
   "colorize_brackets": true,
-
   "diff_view_style": "unified",
   "code_lens": "menu",
 
   "toolbar": {
     "code_actions": true,
   },
+
   "title_bar": {
     "show_menus": false,
     "button_layout": "",
@@ -58,19 +59,25 @@
     "diagnostic_badges": true,
     "git_status_indicator": true,
     "dock": "left",
+    "default_width": 300,
   },
+
   "outline_panel": {
     "dock": "left",
+    "default_width": 300,
   },
+
   "collaboration_panel": {
     "dock": "left",
     "button": false,
   },
+
   "git_panel": {
     "tree_view": false,
     "commit_title_max_length": 0,
     "file_icons": false,
     "dock": "left",
+    "default_width": 300,
   },
 
   "edit_predictions": {
@@ -87,6 +94,7 @@
     "favorite_models": [],
     "model_parameters": [],
   },
+
   "agent_servers": {
     "github-copilot-cli": {
       "type": "registry",
@@ -183,9 +191,7 @@
       "username": "sky",
       "args": [],
       "projects": [
-        {
-          "paths": ["/home/sky/programs/copyparty"],
-        },
+        { "paths": ["/home/sky/programs/copyparty"] },
       ],
     },
   ],

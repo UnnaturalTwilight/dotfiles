@@ -21,15 +21,16 @@ Item {
         spacing: 20
 
         Symbol {
-            iconName: Audio.icon
+            iconName: Audio.device.icon.svg ?? "unknown"
             iconOpacity: Audio.muted ? 0.5 : 1.0
-            iconSize: Audio.extraProps.iconDisplaySize
+            iconSize: Audio.device.icon.size ?? 80
             barValue: Audio.volume
+            barMax: Audio.device.data?.symbolVolumeScale ?? 1.0
             barActive: !Audio.muted
         }
 
         Symbol {
-            iconName: Battery.icons[Battery.iconIdx]
+            iconName: Icons.getBatteryIcon(Battery.value, Battery.charging)
             iconSize: 96
             barValue: Battery.value
             barColour: Battery.powerProfile == "PowerSaver" ? Colours.power3 : Colours.power1
@@ -46,6 +47,7 @@ Item {
         property alias iconSize: symbolIcon.size
 
         property alias barValue: symbolBar.value
+        property alias barMax: symbolBar.maximum
         property alias barActive: symbolBar.active
         property alias barColour: symbolBar.fgColor
 

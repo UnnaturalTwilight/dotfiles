@@ -21,4 +21,9 @@ rmpcd.install({ url = "https://github.com/UnnaturalTwilight/rmpcd-lyrics.git" })
     lyrics_dir = os.getenv("HOME") .. "/Music/lyrics",
 })
 
+-- Playlist hackery
+--rmpcd.install("plugins.playlists"):setup({
+--    enabled = true
+--})
+
 return config

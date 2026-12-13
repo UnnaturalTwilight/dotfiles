@@ -15,6 +15,7 @@ Singleton {
     readonly property real value: UPower.displayDevice?.percentage ?? 0.0;
     readonly property var state: UPower.displayDevice?.state ?? UPowerDeviceState.Unknown
     readonly property real watts: UPower.displayDevice?.changeRate ?? 0.0
+    readonly property bool charging: state === UPowerDeviceState.Charging
 
     readonly property string powerProfile: PowerProfile.toString(PowerProfiles.profile)
 
@@ -69,32 +70,4 @@ Singleton {
 
         return comps.join(", ") || "Unknown time";
     }
-
-    readonly property int iconIdx: {
-        if (state === UPowerDeviceState.Unknown) {
-            return 12;
-        } else if (state === UPowerDeviceState.Charging) {
-            return 11;
-        } else {
-            return Math.round(10 - (value * 10));
-        }
-    }
-
-    readonly property list<string> icons: [
-        "battery/full",
-        "battery/90",
-        "battery/80",
-        "battery/70",
-        "battery/60",
-        "battery/50",
-        "battery/40",
-        "battery/30",
-        "battery/20",
-        "battery/10",
-        "battery/outline",
-        "battery/charging",
-        "battery/unknown"
-    ]
-
-    readonly property list<string> fontIcons: ["󰁹", "󰂂", "󰂁", "󰂀", "󰁿", "󰁾", "󰁽", "󰁼", "󰁻", "󰁺", "󰂎", "󰂄", "󰂑"]
 }

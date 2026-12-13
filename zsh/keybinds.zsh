@@ -5,34 +5,14 @@
 # Copy text to system clipboard using OSC 52 escape sequence
 function osc52-copy() {
   local encoded=$(printf '%s' "$1" | base64 -w 0)
-  printf '\e]52;c;%s\e\\' "$encoded" > /dev/tty
+  printf '\e]52;c;%s\e\\' "$encoded" >"$TTY"
 }
 
-function copy-buffer-to-clipboard() {
-  osc52-copy "$BUFFER"
-}
+function copy-buffer-to-clipboard() { osc52-copy "$BUFFER" }
 zle -N copy-buffer-to-clipboard
 
-function cut-buffer-to-clipboard() {
-  osc52-copy "$BUFFER"
-  zle kill-buffer -w
-}
+function cut-buffer-to-clipboard() { osc52-copy "$BUFFER"; zle kill-buffer -w }
 zle -N cut-buffer-to-clipboard
-
-# Move cursor to the end of the buffer.
-function end-of-buffer() {
-  CURSOR=${#BUFFER}
-  # Trigger syntax highlighting redraw
-  zle end-of-line -w
-}
-zle -N end-of-buffer
-
-# Move cursor to the beginning of the buffer.
-function beginning-of-buffer() {
-  CURSOR=0
-  zle beginning-of-line -w
-}
-zle -N beginning-of-buffer
 
 # Only a lil jank
 function select-all() {
@@ -104,8 +84,8 @@ zle -N edit-command-line
 for kcap    seq         widget (
     x       '^[[1;5D'   backward-word             # Ctrl + LeftArrow
     x       '^[[1;5C'   forward-word              # Ctrl + RightArrow
-    x       '^[[H'      beginning-of-line         # Ctrl + Home
-    x       '^[[F'      end-of-line               # Ctrl + End
+    x       '^[[H'      beginning-of-line         # Home
+    x       '^[[F'      end-of-line               # End
     x       '^[[3~'     delete-char               # Delete
     x       '^[[3;5~'   delete-word               # Ctrl + Delete
     x       '^H'        backward-delete-word      # Ctrl + Backspace
@@ -116,6 +96,7 @@ for kcap    seq         widget (
     x       '^X'        cut-buffer-to-clipboard   # Ctrl + X
     x       '^S'        undefined-key             # Ctrl + S
     x       '^Q'        push-line-or-edit         # Ctrl + Q
+    x       '^V'        vi-quoted-insert          # Ctrl + V
 ) {
   bindkey ${terminfo[$kcap]:-$seq} $widget
 }
@@ -137,8 +118,6 @@ for kcap    seq         widget (            # key name
     kEND    '^[[1;2F'   end-of-line         # Shift + End
     x       '^[[1;6D'   backward-word       # Shift + Ctrl + LeftArrow
     x       '^[[1;6C'   forward-word        # Shift + Ctrl + RightArrow
-    x       '^[[1;6H'   beginning-of-buffer # Shift + Ctrl + Home
-    x       '^[[1;6F'   end-of-buffer       # Shift + Ctrl + End
     x       '^A'        select-all
 ) {
   zle -N shift-select::$widget shift-select::select-and-invoke
@@ -161,10 +140,10 @@ for kcap    seq         widget (                        # key name
 
 # Binds for deja
 DEJA_TOGGLE_KEY=''
-DEJA_CYCLE_FUZZY_KEY='^[.'
+DEJA_CYCLE_FUZZY_KEY=''
 DEJA_CYCLE_FUZZY_BACK_KEY=''
 DEJA_TOGGLE_EMPTY_KEY=''
 # TODO: It would be neat to somehow have this on the arrow keys without conflicting with other keybinds
 # TODO: Maybe figure out how to a context bind to put it on down arrow when not in history
-DEJA_CYCLE_KEY='^N'
+DEJA_CYCLE_KEY='^[.'
 DEJA_DISMISS_KEY='^[^['

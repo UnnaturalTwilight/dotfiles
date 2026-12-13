@@ -5,7 +5,6 @@ import QtQuick
 
 import qs.config
 import qs.services
-import qs.services.launcher
 import qs.widgets
 
 Rectangle {
@@ -19,8 +18,12 @@ Rectangle {
         id: debugText
         anchors.fill: parent
         anchors.margins: 10
-        text: `Vol: ${Audio.volume}\nBatt: ${Battery.value}` + "\n\n" +
-            JSON.stringify(LauncherState.activeProviderData, null, 1)
+        text: {
+            `Vol: ${Audio.volume}\nBatt: ${Battery.value}\n` +
+            `BT Batt: ${Audio.device.battery.level} — ${Audio.device.battery.icon}\n` +
+            "\n\n" +
+            JSON.stringify(Audio.props, null, 1)
+        }
         font.family: Fonts.mono
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         width: 400

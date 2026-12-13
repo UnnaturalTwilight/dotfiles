@@ -88,7 +88,7 @@ window-rule {
 
     // freedp dose some funky things if it doesn't have control over its size
     match app-id="^xfreerdp$"
-    default-column-width { };
+    default-column-width { }
 }
 
 // Make some app allways open full width
@@ -126,6 +126,16 @@ window-rule {
 }
 
 window-rule {
+    match app-id="^zen$" title="Little Zen$"
+
+    open-floating true
+    open-focused true
+    default-column-width { }
+    default-window-height { }
+    //default-floating-position x=0 y=200 relative-to="top"
+}
+
+window-rule {
     match app-id=r#"^org\.mozilla\.Thunderbird$"#
 
     // still kinda small for the main window but fine
@@ -156,7 +166,7 @@ window-rule {
 }
 
 window-rule {
-    match title="^Polkit Agent$"
+    match app-id="^qs-polkit-prompt$"
     match app-id=r#"^dev\.duxlabs\.files\.chooser$"#
 
     open-floating true
