@@ -22,7 +22,7 @@ spawn-sh-at-startup "kitty -o initial_window_width=1305 --hold fastfetch -c $HOM
 // spawn-sh-at-startup "wl-paste --type=image --watch cliphist store"
 
 // bootstatechecker
-spawn-at-startup "$HOME/.config/scripts/bootstatechecker.sh"
+spawn-at-startup "~/.config/scripts/bootstatechecker.sh"
 
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.

@@ -13,31 +13,35 @@ if [[ -n "$KITTY_INSTALLATION_DIR" ]] {
   autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
   kitty-integration
   unfunction kitty-integration
-} 
+}
 
 if [[ ! -v SSH_TTY ]] {
   # Only override on a local shell
   alias ssh='kitten ssh'
 }
 
-if [[ "$EDITOR" == "kitten edit-in-kitty" ]] {
-  # Don't use edit-in-kitty for editing the command line
-  zstyle :zle:edit-command-line editor edit
-}
-
-
 alias copycat='kitten clipboard'
 alias kdiff='kitten diff'
 alias icat='kitten icat'
 
 # Save the screen to scrollback when clearing
-cleartoscrollback() { builtin print -rn -- $'\r\e[0J\e[H\e[22J' >"$TTY"; }
-alias clear='cleartoscrollback'
+clear-to-scrollback() { builtin print -rn -- $'\r\e[0J\e[H\e[22J' > "$TTY"; }
+alias clear='clear-to-scrollback'
 
-cleartoscrollback-widget() {
-  cleartoscrollback
+clear-to-scrollback-widget() {
+  clear-to-scrollback
   zle -K main
   zle send-break
 }
+zle -N clear-screen clear-to-scrollback-widget
 
-zle -N clear-screen cleartoscrollback-widget
+# Switch to a block cursor in overwite mode
+function overwrite-mode-cursor() {
+  zle .overwrite-mode
+  if [[ $ZLE_STATE == *insert* ]] {
+    builtin print -n '\e[0 q' > "$TTY"
+  } else {  
+    builtin print -n '\e[1 q' > "$TTY"
+  }
+}
+zle -N overwrite-mode overwrite-mode-cursor

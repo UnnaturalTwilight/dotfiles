@@ -12,13 +12,14 @@ setopt HIST_REDUCE_BLANKS
 setopt INC_APPEND_HISTORY_TIME
 setopt AUTO_RESUME
 setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
 
 bindkey -e
 # Default: *?_-.[]~=/&;!#$%^(){}<>
 WORDCHARS="*?_-[]~&!#$%^"
 
 # Disable freezing on Ctrl-S, because WHY?
-unsetopt flowcontrol
+unsetopt FLOW_CONTROL
 
 zstyle :compinstall filename '$ZDOTDIR/.zshrc'
 autoload -Uz compinit
@@ -34,12 +35,10 @@ autoload -Uz run-help-git run-help-ip run-help-openssl run-help-p4 run-help-sudo
 alias help=run-help
 
 # Reload completions on pacman update
-TRAPUSR1() {
-  rehash
-}
+TRAPUSR1() { rehash }
 
 # Set up fzf key bindings and fuzzy completion if fzf is installed
-if (( $+commands[fzf] )) {
+if (( ${+commands[fzf]} )) {
   export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/defaults"
   source <(fzf --zsh)
 
@@ -52,7 +51,7 @@ if (( $+commands[fzf] )) {
 KEYBOARD_HACK=\\
 
 # Set up yazi if it is installed
-if (( $+commands[yazi] )) {
+if (( ${+commands[yazi]} )) {
   function yazi-cwd() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     yazi "$@" --cwd-file="$tmp"
@@ -133,7 +132,7 @@ case $TERM in
 esac
 
 ## Prompt setup
-if (( $+commands[starship] )) {
+if (( ${+commands[starship]} )) {
   setopt TRANSIENT_RPROMPT
   eval "$(starship init zsh)"
 } else {
@@ -148,7 +147,7 @@ source $ZDOTDIR/$HOST.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # deja initialization
-if (( $+commands[deja] )) {
+if (( ${+commands[deja]} )) {
   if [[ -r "$XDG_DATA_HOME/deja/init.zsh" ]] {
     source "$XDG_DATA_HOME/deja/init.zsh"
   } else {
@@ -157,7 +156,7 @@ if (( $+commands[deja] )) {
 }
 
 # zoxide initialization
-if (( $+commands[zoxide] )) {
+if (( ${+commands[zoxide]} )) {
   eval "$(zoxide init zsh)"
   alias cd='z'
 }
