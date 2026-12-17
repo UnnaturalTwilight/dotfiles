@@ -5,7 +5,7 @@ function rewriteNotif(root, notif) {
   root.appIcon = rewriteAppIcon(notif.appIcon, notif);
   root.summary = rewriteSummary(notif.summary, notif);
   root.body = rewriteBody(notif.body, notif);
-  root.image = rewriteImage(notif.image, notif);
+  root.image = notif.image;
   root.urgency = notif.urgency;
   root.temporary = rewriteTemporary(notif.transient, notif);
   root.desktopEntry = notif.desktopEntry;
@@ -45,18 +45,9 @@ function rewriteBody(body, notif) {
   return body;
 }
 
-function rewriteImage(image, notif) {
-  if (notif.appIcon.startsWith("file://") && notif.appName == "niri") {
-    return notif.appIcon;
-  }
-  return image;
-}
-
 function rewriteAppIcon(appIcon, notif) {
   // rewrite app icon based on app name
   switch (notif.appName) {
-    case "niri":
-      return "file://" + Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/niri_icon.svg";
     case "rquickshare":
       return Quickshell.iconPath("rquickshare", true);
   }

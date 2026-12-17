@@ -95,7 +95,7 @@ QtObject {
         function onAppIconChanged(): void { root.appIcon = Rewrites.rewriteAppIcon(root.notification.appIcon, root.notification); }
         function onSummaryChanged(): void { root.summary = Rewrites.rewriteSummary(root.notification.summary, root.notification); }
         function onBodyChanged(): void { root.body = Rewrites.rewriteBody(root.notification.body, root.notification); }
-        function onImageChanged(): void { root.image = Rewrites.rewriteImage(root.notification.image, root.notification); }
+        function onImageChanged(): void { root.image = root.notification.image; }
         function onUrgencyChanged(): void { root.urgency = root.notification.urgency; }
         function onExpireTimeoutChanged(): void { root.expireTimeout = root.notification.expireTimeout; }
         function onTransientChanged(): void { root.temporary = Rewrites.rewriteTemporary(root.notification.transient, root.notification); }

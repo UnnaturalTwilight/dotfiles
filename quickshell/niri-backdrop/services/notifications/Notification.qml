@@ -50,38 +50,29 @@ Rectangle {
         id: timestampText
         text: Qt.formatDateTime(root.modelData?.timestamp, "hh:mm");
 
-        anchors {
-            right: closeButton.left
-            rightMargin: root.padding
-            verticalCenter: closeButton.verticalCenter
-        }
-
+        anchors.right: closeButton.left
+        anchors.rightMargin: root.padding/2
+        anchors.verticalCenter: closeButton.verticalCenter
         horizontalAlignment: Qt.AlignHCenter
-        verticalAlignment: Qt.AlignBottom
-        font {
-            family: Fonts.mono
-            pixelSize: root.fontSize - 4
-        }
+        verticalAlignment: Qt.AlignVCenter
+        font.family: Fonts.mono
+        font.pixelSize: root.fontSize - 4
         textFormat: Text.PlainText
         color: Colours.gray
     }
 
-    SvgIcon {
+    FlatButton {
         id: closeButton
         iconName: "actions/close"
-        size: 24
-
+        iconSize: 24
         x: root.width - (root.padding + width)
         y: root.padding
+        padding: 0
+        spacing: 0
+        mode: "icon"
+        background: null
 
-        opacity: notificationDismissMouseArea.containsMouse ? 1 : 0.7
-
-        MouseArea {
-            id: notificationDismissMouseArea
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: root.modelData?.close()
-        }
+        onClicked: root.modelData?.close()
     }
 
     RowLayout {
@@ -110,22 +101,6 @@ Rectangle {
                 Layout.maximumHeight: root.iconSize
                 visible: root.modelData?.image !== ""
             }
-
-            // Text {
-            //     id: timestampText
-            //     text: Qt.formatDateTime(root.modelData?.timestamp, "hh:mm");
-            //     Layout.fillWidth: true
-            //     Layout.fillHeight: true
-            //     Layout.maximumWidth: root.iconSize
-            //     horizontalAlignment: Qt.AlignHCenter
-            //     verticalAlignment: Qt.AlignBottom
-            //     font {
-            //         family: Fonts.mono
-            //         pixelSize: root.fontSize - 4
-            //     }
-            //     textFormat: Text.PlainText
-            //     color: Colours.gray
-            // }
         }
 
         ColumnLayout {
@@ -286,12 +261,12 @@ Rectangle {
                 activeFocusOnPress: true
                 onActiveFocusChanged: root.needsKeyboardFocus(activeFocus);
 
-                SvgIcon {
+                FlatButton {
                     id: notifInlineReplySend
                     iconName: "actions/send"
-                    size: root.iconSize / 2
-                    colour: Colours.white
-                    opacity: notifInlineReplyMouseArea.containsMouse ? 1 : 0.7
+                    iconSize: root.iconSize / 2
+                    mode: "icon"
+                    background: null
 
                     anchors {
                         right: parent.right
@@ -299,12 +274,7 @@ Rectangle {
                         verticalCenter: parent.verticalCenter
                     }
 
-                    MouseArea {
-                        id: notifInlineReplyMouseArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: root.modelData?.notification?.sendInlineReply(notifInlineReplyTextField.text)
-                    }
+                    onClicked: root.modelData?.notification?.sendInlineReply(notifInlineReplyTextField.text)
                 }
             }
         }

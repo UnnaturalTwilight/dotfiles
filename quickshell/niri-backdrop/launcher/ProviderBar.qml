@@ -63,10 +63,15 @@ RowLayout {
         valueRole: "action"
         currentValue: Elephant.providerStates.find(state => LauncherState?.activeProviderData?.actions?.dropdown?.map(a => a.action)?.includes(state)) ?? ""
 
-        onActivated: {
-            const context = { type: "dropdown", action: dropdown.currentValue, actionList: LauncherState?.activeProviderData?.actions?.dropdown?.map(a => a.action) ?? [] }
-            LauncherState.providerAction(LauncherState.activeProviderId, context, dropdown.currentValue)
-        }
+        onActivated: LauncherState.providerAction(
+            LauncherState.activeProviderId,
+            {
+                type: "dropdown",
+                action: dropdown.currentValue,
+                actionList: LauncherState?.activeProviderData?.actions?.dropdown?.map(a => a.action) ?? [],
+            },
+            dropdown.currentValue
+        )
     }
 
     Repeater {

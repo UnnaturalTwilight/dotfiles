@@ -11,8 +11,6 @@ import qs.config
 Singleton {
     id: root
 
-    property Component deviceComp: DeviceData {}
-
     readonly property alias bluetooth: bluetoothModel.values
 
     ScriptModel {
@@ -21,8 +19,8 @@ Singleton {
             name: d.name || d.deviceName,
             identifier: d.deviceName || "!",
             type: d.icon || "bluetooth",
-            icon: jsonData?.[d.name]?.icon ?? { svg: getTypeIcon(d.icon || "bluetooth"), size: 80 },
-            sort: (jsonData?.[d.name]?.sort ?? 0)
+            icon: root.jsonData?.[d.name]?.icon ?? { svg: root.getTypeIcon(d.icon || "bluetooth"), size: 80 },
+            sort: (root.jsonData?.[d.name]?.sort ?? 0)
                 + (d.connected ? 10 : 0)
                 + (d.paired ? 5 : 0)
                 + (d.name ? 3 : 0)
@@ -81,5 +79,10 @@ Singleton {
       watchChanges: true
       onFileChanged: reload()
       blockLoading: true
+    }
+
+    Component {
+        id: deviceComp
+        DeviceData {}
     }
 }

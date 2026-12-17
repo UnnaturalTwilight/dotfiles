@@ -5,11 +5,13 @@ import Quickshell
 import QtQuick
 import QtQuick.Controls.impl
 
+import qs.config
+
 IconLabel {
     id: root
 
     property string iconName: "unknown"
-    property string source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + iconName + ".svg"
+    property string source: Icons.resolveIcon(iconName)
 
     property int size: 24
     property color colour: "white"

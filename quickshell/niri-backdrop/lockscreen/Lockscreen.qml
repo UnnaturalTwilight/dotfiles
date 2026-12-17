@@ -48,12 +48,9 @@ Item {
 
     MouseArea {
         id: bgMouseArea
-        // onClicked: lock.locked = false
-        onClicked: {
-            lockScreen.pam.start();
-        }
-
         anchors.fill: parent
+
+        onClicked: lockScreen.pam.start();
     }
 
     Image {

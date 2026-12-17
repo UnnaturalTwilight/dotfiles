@@ -99,9 +99,8 @@ Item {
             id: sendButtonMouseArea
             anchors.fill: parent
             hoverEnabled: passwordField.pam.responseRequired
-            onClicked: {
-                passwordField.submit(passwordField.currentText);
-            }
+
+            onClicked: passwordField.submit(passwordField.currentText);
         }
 
         SvgIcon {

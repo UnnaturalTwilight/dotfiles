@@ -24,16 +24,16 @@ Singleton {
     NotificationServer {
         id: server
 
-        bodyHyperlinksSupported: true
-        bodyMarkupSupported: true
-        inlineReplySupported: true
         keepOnReload: true
-        persistenceSupported: true
-        actionsSupported: true
         bodySupported: true
+        bodyMarkupSupported: true
         bodyImagesSupported: true
-        imageSupported: true
+        bodyHyperlinksSupported: true
+        actionsSupported: true
         actionIconsSupported: true
+        inlineReplySupported: true
+        persistenceSupported: true
+        imageSupported: true
 
         onNotification: notif => {
             notif.tracked = true;

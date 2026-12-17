@@ -31,7 +31,7 @@ source $ZDOTDIR/keybinds.zsh
 # Load help function
 autoload -Uz run-help
 if (( ${+aliases[run-help]} )) { unalias run-help }
-autoload -Uz run-help-git run-help-ip run-help-openssl run-help-p4 run-help-sudo run-help-svk run-help-svn
+autoload -Uz run-help-git run-help-ip run-help-openssl run-help-p4 run-help-sudo run-help-svk run-help-svn run-help-btrfs
 alias help=run-help
 
 # Reload completions on pacman update

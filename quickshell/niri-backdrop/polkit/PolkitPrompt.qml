@@ -29,9 +29,7 @@ FloatingWindow {
         height: promptWindow.height
     }
 
-    onClosed: {
-        agent.flow.cancelAuthenticationRequest();
-    }
+    onClosed: agent.flow.cancelAuthenticationRequest()
 
     GridLayout {
         anchors.fill: parent
@@ -147,9 +145,7 @@ FloatingWindow {
                 passwordField.text = "";
             }
 
-            Component.onCompleted: {
-                passwordField.forceActiveFocus();
-            }
+            Component.onCompleted: passwordField.forceActiveFocus()
 
             background: Rectangle {
                 color: passwordField.hovered ? Colours.highlight : Colours.shadow
@@ -170,10 +166,7 @@ FloatingWindow {
             textRole: "displayName"
             leftPadding: 4
 
-            onActivated: {
-                const selectedIdentity = agent.flow?.identities[userComboBox.currentIndex];
-                agent.flow.selectedIdentity = selectedIdentity;
-            }
+            onActivated: agent.flow.selectedIdentity = agent.flow?.identities[userComboBox.currentIndex]
         }
 
         FlatButton {

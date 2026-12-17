@@ -7,6 +7,10 @@ import QtQuick
 Singleton {
     id: root
 
+    function resolveIcon(iconName) {
+        return Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + iconName + ".svg";
+    }
+
     final readonly property list<string> battery: [
         "battery/full",     //  0
         "battery/90",       //  1

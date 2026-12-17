@@ -26,6 +26,7 @@ PanelWindow {
     surfaceFormat.opaque: false
     visible: LauncherState.open
     exclusionMode: ExclusionMode.Ignore
+
     anchors {
         top: true
         right: true
@@ -40,9 +41,7 @@ PanelWindow {
     property int maxEntries: 5
 
     onVisibleChanged: {
-        if (visible) {
-            input.forceActiveFocus();
-        }
+        if (visible) { input.forceActiveFocus(); }
     }
 
     Shortcut {
@@ -114,11 +113,13 @@ PanelWindow {
                 return headerHeight /* + preview.height */;
             }
         }
+
         anchors {
             top: parent.top
             topMargin: launcher.topSpacing
             horizontalCenter: parent.horizontalCenter
         }
+
         scale: LauncherState.open ? 1 : 0.8
         color: Colours.polar1
         opacity: LauncherState.open ? 1 : 0.5
@@ -157,6 +158,7 @@ PanelWindow {
         Item {
             id: inputBox
             implicitHeight: launcher.baseHeight * 1.2
+
             anchors {
                 top: parent.top
                 right: parent.right
@@ -182,8 +184,7 @@ PanelWindow {
 
                 background: null
 
-                placeholderText: LauncherState.activeProviderData?.prompt ??
-                    LauncherState.activeProviderData?.name ?? ""
+                placeholderText: LauncherState.activeProviderData?.prompt ?? LauncherState.activeProviderData?.name ?? ""
                 placeholderTextColor: Colours.polar5
 
                 onTextChanged: LauncherState.search(text)
@@ -254,6 +255,7 @@ PanelWindow {
                 id: icon
                 width: launcher.fontSize * 1.6
                 height: width
+
                 anchors {
                     left: parent.left
                     verticalCenter: parent.verticalCenter
@@ -332,6 +334,7 @@ PanelWindow {
             id: errorText
             visible: LauncherState.errorMessage !== ""
             height: visible ? launcher.fontSize * 1.1 : 0
+
             anchors {
                 top: providerBar.bottom
                 horizontalCenter: parent.horizontalCenter

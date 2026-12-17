@@ -14,6 +14,8 @@ PanelWindow {
     screen: modelData
     property var modelData
 
+    property string wallpaper: Quickshell.env("XDG_CONFIG_HOME") + "/assets/niri-wallpaper.jpg"
+
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Background
     WlrLayershell.namespace: "backdrop-qs-" + modelData.name
@@ -28,7 +30,7 @@ PanelWindow {
 
     Image {
         anchors.fill: parent
-        source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/niri-wallpaper.jpg"
+        source: wallpaper
         fillMode: Image.PreserveAspectCrop
         retainWhileLoading: true
         asynchronous: true

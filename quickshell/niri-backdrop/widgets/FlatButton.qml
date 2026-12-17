@@ -41,10 +41,8 @@ Button {
     property bool destructive: false
 
     icon {
-        source: {
-            const icon = control.mode === "checkbox" ? ("states/check-box_" + (control.checked ? "checked" : "unchecked")) : control.iconName
-            Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + icon + ".svg"
-        }
+        source: Icons.resolveIcon(control.mode !== "checkbox" ? control.iconName :
+            ("states/check-box_" + (control.checked ? "checked" : "unchecked")))
         height: iconSize
         width: iconSize
     }

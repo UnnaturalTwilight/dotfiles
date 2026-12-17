@@ -6,22 +6,14 @@ import Quickshell.Services.Polkit
 import QtQuick
 
 Scope {
-    id: root
+    id: polkit
 
-    readonly property alias agent: agent
-
-    function init(): void {}
-
-    PolkitAgent {
-        id: agent
-
-        onAuthenticationRequestStarted: {
-            promptLoader.active = true;
-        }
+    property PolkitAgent agent: PolkitAgent {
+        onAuthenticationRequestStarted: promptLoader.active = true
     }
 
     Connections {
-        target: agent.flow
+        target: polkit.agent.flow
 
         function onAuthenticationSucceeded(): void {
             Qt.callLater(() => {
@@ -41,7 +33,7 @@ Scope {
         loading: false
 
         component: PolkitPrompt {
-            agent: agent
+            agent: polkit.agent
         }
     }
 }

@@ -24,7 +24,7 @@ DelayButton {
     implicitWidth: buttonSize
 
     icon {
-        source: Quickshell.env("XDG_CONFIG_HOME") + "/assets/Icons/" + control.symbol + ".svg"
+        source: Icons.resolveIcon(control.symbol)
         height: control.buttonSize * 0.7
         width: control.buttonSize * 0.7
     }
@@ -60,7 +60,7 @@ DelayButton {
             height: parent.height
             preferredRendererType: Shape.CurveRenderer
             ShapePath {
-                // p = 2 * [ a + b - r * ( 4 - π ) ]
+                // p = 2 × [ a + b - r × ( 4 - π ) ]
                 property real perimeter: 2 * (2 * control.buttonSize - (control.buttonSize / 4) * (4 - Math.PI))
                 strokeWidth: 4
                 strokeColor: control.activeColor

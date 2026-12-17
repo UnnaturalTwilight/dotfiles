@@ -123,8 +123,9 @@ Rectangle {
         MouseArea {
             id: deviceMouseArea
             anchors.fill: parent
-            onClicked: btDevice.modelData.bluetooth.connected ? btDevice.modelData.bluetooth.disconnect() : btDevice.modelData.bluetooth.connect()
             hoverEnabled: true
+
+            onClicked: btDevice.modelData.bluetooth.connected ? btDevice.modelData.bluetooth.disconnect() : btDevice.modelData.bluetooth.connect()
         }
     }
 }

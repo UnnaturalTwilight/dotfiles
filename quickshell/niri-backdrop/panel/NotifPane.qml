@@ -33,7 +33,7 @@ Rectangle {
         anchors {
             top: parent.top
             left: parent.left
-            leftMargin: margin * 2
+            leftMargin: notifications.margin * 2
             margins: notifications.margin
         }
         font.family: Fonts.mono

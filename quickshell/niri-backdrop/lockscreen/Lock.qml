@@ -54,9 +54,7 @@ Scope {
 
         onCompleted: result => {
             console.log("[Lock][PAM] Authentication completed with result: " + PamResult.toString(result));
-            if (result === PamResult.Success) {
-                root.unlock();
-            }
+            if (result === PamResult.Success) { root.unlock(); }
         }
     }
 

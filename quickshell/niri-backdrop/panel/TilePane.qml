@@ -206,9 +206,7 @@ Rectangle {
 
             hoverEnabled: true
             acceptedButtons: Qt.MiddleButton
-            onClicked: () => {
-                Idle.enabled = !Idle.enabled;
-            }
+            onClicked: Idle.enabled = !Idle.enabled;
 
             SvgIcon {
                 id: batteryIcon
